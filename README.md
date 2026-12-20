@@ -1,5 +1,15 @@
 # ❄️ BlanketRun — Winter Relief Coordination Platform
 
+## 🌐 Live Demo
+
+**Live Website:** http://blanketrun-winter-relief-2026-sharan31.s3-website-ap-southeast-2.amazonaws.com/
+
+**GitHub Repository:** https://github.com/sharan31on/blanketrun
+
+The frontend is hosted on Amazon S3 Static Website Hosting.
+The backend uses Amazon API Gateway, AWS Lambda, and Amazon DynamoDB.
+
+
 **Warmth is more than a blanket.**
 
 BlanketRun is a community-powered winter relief coordination platform designed to connect donors, volunteers, and communities that need winter essentials.
