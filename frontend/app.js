@@ -973,39 +973,94 @@ $("flowDonationForm")?.addEventListener("submit", async event => {
 });
 
 window.advanceFlowDonation = async function(id) {
-    const donation = donations.find(item => String(item.id) === String(id));
-    if (!donation) return;
-
-    const currentStatus = donation.status || "AVAILABLE";
-    const currentIndex = flowStages.indexOf(currentStatus);
-
-    if (currentIndex < 0 || currentIndex >= flowStages.length - 1) return;
-
-    const nextStatus = flowStages[currentIndex + 1];
-
-    if (!confirm(`Advance this demo contribution to ${nextStatus.replace("_", " ")}?`)) {
-        return;
-    }
-
     try {
-        const updated = await apiRequest(`/donations/${encodeURIComponent(String(id))}`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: nextStatus })
-        });
+        const result = await apiRequest("/donations");
+
+        donations.splice(
+            0,
+            donations.length,
+            ...(result.donations || [])
+        );
+
+        const donation = donations.find(
+            item => String(item.id) === String(id)
+        );
+
+        if (!donation) {
+            alert("Donation not found in the backend.");
+            return;
+        }
+
+        const currentStatus = donation.status || "AVAILABLE";
+        const currentIndex = flowStages.indexOf(currentStatus);
+
+        if (currentIndex < 0 || currentIndex >= flowStages.length - 1) {
+            alert("This donation has already completed its journey.");
+            renderSupplyFlow();
+            return;
+        }
+
+        const nextStatus = flowStages[currentIndex + 1];
+
+        if (!confirm(
+            `Advance this demo contribution to ${nextStatus.replace(/_/g, " ")}?`
+        )) {
+            renderSupplyFlow();
+            return;
+        }
+
+        const updated = await apiRequest(
+            `/donations/${encodeURIComponent(String(id))}`,
+            {
+                method: "PATCH",
+                body: JSON.stringify({ status: nextStatus })
+            }
+        );
+
         Object.assign(donation, updated);
-        console.log("Donation status updated in backend:", nextStatus);
+
+        localStorage.setItem(
+            "blanketrun_donations",
+            JSON.stringify(donations)
+        );
+
+        renderMetrics();
+        renderDonations();
+        renderSupplyFlow();
+        renderVolunteerMissions();
+        renderImpactPassport();
+
+        console.log("Donation updated successfully:", updated);
+
     } catch (error) {
-        console.error("Backend status update failed:", error);
-        alert("Could not update donation in the backend: " + error.message);
-        return;
+        console.error("Supply Flow update failed:", error);
+
+        try {
+            const latest = await apiRequest("/donations");
+
+            donations.splice(
+                0,
+                donations.length,
+                ...(latest.donations || [])
+            );
+
+            localStorage.setItem(
+                "blanketrun_donations",
+                JSON.stringify(donations)
+            );
+
+            renderMetrics();
+            renderDonations();
+            renderSupplyFlow();
+            renderVolunteerMissions();
+            renderImpactPassport();
+
+        } catch (refreshError) {
+            console.error("Donation refresh failed:", refreshError);
+        }
+
+        alert("Could not update donation: " + error.message);
     }
-
-    localStorage.setItem("blanketrun_donations", JSON.stringify(donations));
-
-    renderMetrics();
-    renderDonations();
-    renderSupplyFlow();
-    renderImpactPassport();
 };
 
 renderSupplyFlow();
