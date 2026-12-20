@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.aws/
+node_modules/
+.DS_Store
+backend/local_data.json
+
+backup/
+*.before_*
+
+10000
+frontend/index.html.backup

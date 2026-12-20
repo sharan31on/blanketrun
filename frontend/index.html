@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071321">
+    <title>BlanketRun | Winter Relief Command</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="redesign.css">
+</head>
+<body class="app-body">
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="#" onclick="showPage('command');return false;">
+            <span class="brand-mark">❄</span>
+            <span class="brand-name">
+                BlanketRun
+                <span class="brand-subtitle">RELIEF INTELLIGENCE</span>
+            </span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <button class="nav-item active" data-page="command" onclick="showPage('command')">
+                <span>◈</span> Command Center
+            </button>
+            <button class="nav-item" data-page="radar" onclick="showPage('radar')">
+                <span>⌖</span> Warmth Radar
+            </button>
+            <button class="nav-item" data-page="climate" onclick="showPage('climate')">
+                <span>☁</span> ClimateWatch
+            </button>
+            <button class="nav-item" data-page="intelligence" onclick="showPage('intelligence')">
+                <span>✳</span> Relief Intelligence
+            </button>
+            <button class="nav-item" data-page="simulator" onclick="showPage('simulator')">
+                <span>◉</span> Emergency Simulator
+            </button>
+            <button class="nav-item" data-page="flow" onclick="showPage('flow')">
+                <span>⇄</span> Supply Flow
+            </button>
+            <button class="nav-item" data-page="missions" onclick="showPage('missions')">
+                <span>◇</span> Volunteer Missions
+            </button>
+            <button class="nav-item" data-page="impact" onclick="showPage('impact')">
+                <span>♧</span> Impact Passport
+            </button>
+            <button class="nav-item" data-page="support" onclick="showPage('support')">
+                <span>♡</span> Help &amp; Support
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <span class="system-indicator"></span>
+                <div>
+                    <strong>Network online</strong>
+                    <small>Demo environment</small>
+                </div>
+            </div>
+            <div class="sidebar-version">BLANKETRUN SYSTEMS · 2026</div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="app-topbar">
+            <div>
+                <div class="breadcrumb">WINTER RELIEF / <span id="breadcrumbPage">COMMAND CENTER</span></div>
+                <div class="topbar-title" id="pageTitle">Command Center</div>
+            </div>
+            <div class="topbar-right">
+                <div class="network-status">
+                    <span></span> DEMO NETWORK
+                </div>
+                <button class="notification-button" aria-label="Notifications">♧</button>
+                <div class="profile-avatar">S</div>
+            </div>
+        </header>
+
+        <div class="workspace">
+
+            <section class="page active-page" id="page-command">
+
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow">✳ WINTER OPERATIONS OVERVIEW</div>
+                        <h1>Every second counts.<br><span>Every life matters.</span></h1>
+                        <p>Track urgent needs. Coordinate relief teams. Deliver warmth where every moment matters.</p>
+                    </div>
+                    <div class="command-clock earth-clock">
+                        <small class="clock-label">✳ GLOBAL MISSION CLOCK</small>
+                        <div class="earth-stage">
+                            <canvas id="earth-globe" aria-label="Rotating 3D Earth globe"></canvas>
+                            <span class="earth-location">● INDIA</span>
+                        </div>
+                        <strong id="clock">--:--:--</strong>
+                        <span id="clock-date" class="clock-date">LOADING DATE</span>
+                        <span class="clock-zone">INDIA STANDARD TIME · UTC+5:30</span>
+                        <span class="clock-status"><i></i> SYSTEM OPERATIONAL</span>
+                    </div>
+                </div>
+
+                <div class="alert-strip">
+                    <span class="alert-icon">!</span>
+                    <div>
+                        <strong>Relief network demonstration</strong>
+                        <small>Sample data is being used. No live emergency feeds are connected.</small>
+                    </div>
+                    <span class="alert-tag">DEMO</span>
+                </div>
+
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <div class="metric-heading">REGISTERED DONATIONS <span>♡</span></div>
+                        <strong id="donationCount">0</strong>
+                        <small>Contributions recorded</small>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-heading">AVAILABLE SUPPLIES <span>▧</span></div>
+                        <strong id="availableCount">0</strong>
+                        <small>Units ready for matching</small>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-heading">SHELTER REQUESTS <span>⌂</span></div>
+                        <strong id="requestCount">0</strong>
+                        <small>Requests registered</small>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-heading">VERIFIED DELIVERIES <span>✓</span></div>
+                        <strong id="deliveryCount">0</strong>
+                        <small>Completed handovers</small>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <article class="panel radar-panel snapshot-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">RELIEF NETWORK OVERVIEW</span>
+                                <h2>Live Relief Snapshot</h2>
+                            </div>
+                            <span class="live-badge">DEMO DATA</span>
+                        </div>
+
+                        <div class="snapshot-banner">
+                            <div class="snapshot-art">
+                                <span class="snapshot-sun"></span>
+                                <span class="snapshot-hill hill-one"></span>
+                                <span class="snapshot-hill hill-two"></span>
+                                <span class="snapshot-home">⌂</span>
+                            </div>
+                            <div class="snapshot-caption">
+                                <span>WINTER RELIEF NETWORK</span>
+                                <strong>Every blanket brings warmth.</strong>
+                                <small>Namakkal region · Illustrative demo network</small>
+                            </div>
+                        </div>
+
+                        <div class="snapshot-stats">
+                            <div class="snapshot-stat">
+                                <span>SHELTERS MONITORED</span>
+                                <strong id="snapshotShelters">4</strong>
+                            </div>
+                            <div class="snapshot-stat">
+                                <span>PEOPLE NEEDING SUPPORT</span>
+                                <strong id="snapshotPeople">535</strong>
+                            </div>
+                            <div class="snapshot-stat">
+                                <span>BLANKET SHORTAGE</span>
+                                <strong id="snapshotShortage">225</strong>
+                            </div>
+                            <div class="snapshot-stat">
+                                <span>AVAILABLE SUPPLIES</span>
+                                <strong id="snapshotSupplies">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="snapshot-footer">
+                            <span><i class="dot dot-critical"></i> Priority-led relief coordination</span>
+                            <button class="panel-action" onclick="showPage('radar')">OPEN WARMTH RADAR ↗</button>
+                        </div>
+                    </article>
+
+                    <article class="panel priority-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">DECISION SUPPORT</span>
+                                <h2>Priority intelligence</h2>
+                            </div>
+                            <span class="live-badge" id="priorityLevel">LIVE DEMO</span>
+                        </div>
+
+                        <div class="priority-feature">
+                            <div class="priority-score" id="priorityScoreValue">--<span>/100</span></div>
+                            <div>
+                                <strong id="priorityShelterName">Calculating priority...</strong>
+                                <small id="priorityDescription">Highest-priority shelter</small>
+                            </div>
+                        </div>
+
+                        <div class="priority-line">
+                            <span>Supply shortage</span>
+                            <div class="progress"><i id="priorityShortageBar" style="width:0%"></i></div>
+                            <b id="priorityShortageValue">0%</b>
+                        </div>
+                        <div class="priority-line">
+                            <span>Urgency</span>
+                            <div class="progress amber"><i id="priorityUrgencyBar" style="width:0%"></i></div>
+                            <b id="priorityUrgencyValue">0%</b>
+                        </div>
+                        <div class="priority-line">
+                            <span>People affected</span>
+                            <div class="progress blue"><i id="priorityPeopleBar" style="width:0%"></i></div>
+                            <b id="priorityPeopleValue">0%</b>
+                        </div>
+
+                        <button class="wide-action" onclick="showPage('intelligence')">
+                            OPEN INTELLIGENCE ENGINE ↗
+                        </button>
+                    </article>
+
+                </div>
+
+                <div class="lower-grid">
+
+                    <article class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">NETWORK ACTIVITY</span>
+                                <h2>Recent contributions</h2>
+                            </div>
+                            <button class="panel-action" onclick="showPage('missions')">VIEW ALL ↗</button>
+                        </div>
+                        <div id="donationList" class="activity-list">
+                            <div class="empty-message">No donations registered yet.</div>
+                        </div>
+                    </article>
+
+                    <article class="panel quick-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">QUICK OPERATIONS</span>
+                                <h2>Launch a workspace</h2>
+                            </div>
+                        </div>
+                        <button onclick="showPage('simulator')">◉ <span>Run emergency simulation</span> ↗</button>
+                        <button onclick="showPage('radar')">⌖ <span>Explore shelter radar</span> ↗</button>
+                        <button onclick="showPage('flow')">⇄ <span>Inspect supply flow</span> ↗</button>
+                        <button onclick="showPage('impact')">♧ <span>View impact records</span> ↗</button>
+                    </article>
+
+                </div>
+
+                <article class="warmth-story-panel">
+                    <div class="warmth-story-art relief-delivery-scene" aria-hidden="true">
+                        <img class="relief-winter-background"
+                             src="assets/winter-cabin-landscape.jpg"
+                             alt="">
+                        <span class="relief-scene-caption">WARMTH IS ON THE WAY</span>
+                    </div>
+                    <div class="warmth-story-copy">
+                        <span class="panel-kicker">THE HEART OF BLANKETRUN</span>
+                        <h2>Warmth is more than a blanket.</h2>
+                        <p>It is comfort, care, and the feeling that someone is looking out for you.</p>
+                        <blockquote>“Small acts of kindness can make the coldest nights warmer.”</blockquote>
+                        <button onclick="showPage('impact')">EXPLORE THE IMPACT PASSPORT ↗</button>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="page" id="page-radar">
+
+                <div class="eyebrow">GEOSPATIAL INTELLIGENCE / DEMO DATA</div>
+                <h1>Warmth <span>Radar.</span></h1>
+                <p>Identify supply gaps and discover which shelters need support first.</p>
+
+                <div class="radar-summary">
+                    <article class="metric-card">
+                        <div class="metric-heading">SHELTERS MONITORED</div>
+                        <strong id="radarShelterCount">4</strong>
+                        <small>Illustrative locations</small>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-heading">PEOPLE AFFECTED</div>
+                        <strong id="radarPeopleCount">0</strong>
+                        <small>Across demo shelters</small>
+                    </article>
+                    <article class="metric-card">
+                        <div class="metric-heading">BLANKET SHORTAGE</div>
+                        <strong id="radarShortageCount">0</strong>
+                        <small>Estimated missing units</small>
+                    </article>
+                </div>
+
+                <div class="radar-workspace">
+
+                    <article class="panel radar-map-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">SHELTER NETWORK</span>
+                                <h2>Regional need overview</h2>
+                            </div>
+                            <span class="live-badge">SIMULATED</span>
+                        </div>
+
+                        <div class="shelter-map real-map-shell">
+                            <div id="shelterMap" role="application"
+                                 aria-label="Interactive OpenStreetMap centred on Namakkal, Tamil Nadu"></div>
+                            <div class="map-location-label">
+                                <span class="map-location-dot"></span>
+                                NAMAKKAL REGION · DEMO NETWORK
+                            </div>
+                        </div>
+
+                        <div class="radar-legend">
+                            <span><i class="dot dot-critical"></i> Critical need</span>
+                            <span><i class="dot dot-warning"></i> High need</span>
+                            <span><i class="dot dot-safe"></i> Supported</span>
+                        </div>
+                        <p class="map-disclaimer">Illustrative map. Markers do not represent real GPS coordinates.</p>
+                    </article>
+
+                    <article class="panel shelter-detail-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">SELECTED SHELTER</span>
+                                <h2 id="selectedShelterName">North Shelter</h2>
+                            </div>
+                            <span id="selectedShelterStatus" class="shelter-status critical-text">CRITICAL</span>
+                        </div>
+
+                        <div class="shelter-score">
+                            <div>
+                                <small>WINTER NEED SCORE</small>
+                                <strong id="selectedShelterScore">96<span>/100</span></strong>
+                            </div>
+                            <div class="score-gauge"><div id="selectedScoreGauge"></div></div>
+                        </div>
+
+                        <div class="shelter-facts">
+                            <div><small>People affected</small><strong id="selectedPeople">240</strong></div>
+                            <div><small>Blankets needed</small><strong id="selectedNeeded">300</strong></div>
+                            <div><small>Available stock</small><strong id="selectedStock">40</strong></div>
+                            <div><small>Supply shortage</small><strong id="selectedGap">260</strong></div>
+                        </div>
+
+                        <div class="shelter-reason">
+                            <strong>Why this shelter needs attention</strong>
+                            <p id="selectedShelterReason">Severe supply shortage and high number of people affected.</p>
+                        </div>
+
+                        <div class="time-to-warmth">
+                            <div class="time-warmth-heading">
+                                <div>
+                                    <span class="panel-kicker">RELIEF RESPONSE ESTIMATE</span>
+                                    <h3>Time to Warmth</h3>
+                                </div>
+                                <span class="estimate-badge">SIMULATED</span>
+                            </div>
+
+                            <div class="warmth-time-value" id="warmthTimeValue">07h 00m</div>
+                            <p id="warmthTimeDescription">
+                                Estimated time to deliver the missing blankets.
+                            </p>
+
+                            <div class="warmth-progress-track">
+                                <div id="warmthProgressBar"></div>
+                            </div>
+
+                            <div class="warmth-time-footer">
+                                <span id="warmthVolunteerCount">2 volunteers</span>
+                                <span id="warmthDeliveryRate">40 blankets/hour</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <article class="panel shelter-list-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">PRIORITY QUEUE</span>
+                            <h2>Shelter intelligence</h2>
+                        </div>
+                        <span class="live-badge">4 DEMO RECORDS</span>
+                    </div>
+                    <div class="shelter-list" id="shelterList"></div>
+                </article>
+
+            
+                <!-- COMMUNITY SHELTER REQUESTS -->
+                <article class="panel shelter-request-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">COMMUNITY RELIEF NETWORK</span>
+                            <h2>Request shelter supplies</h2>
+                            <p>Submit a supply request for a shelter that needs winter relief.</p>
+                        </div>
+                        <span class="live-badge">REQUEST PORTAL</span>
+                    </div>
+
+                    <form id="shelterRequestForm" class="shelter-request-form">
+                        <div class="shelter-request-grid">
+
+                            <div class="shelter-request-field">
+                                <label for="requestShelterName">Shelter name</label>
+                                <input type="text" id="requestShelterName"
+                                    name="shelterName" placeholder="Enter shelter name"
+                                    required maxlength="100">
+                            </div>
+
+                            <div class="shelter-request-field">
+                                <label for="requestItem">Required supply</label>
+                                <select id="requestItem" name="item" required>
+                                    <option value="">Select supply</option>
+                                    <option value="Blankets">Blankets</option>
+                                    <option value="Winter Clothes">Winter clothes</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Water">Drinking water</option>
+                                    <option value="Medical Supplies">Medical supplies</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="shelter-request-field">
+                                <label for="requestQuantity">Required quantity</label>
+                                <input type="number" id="requestQuantity"
+                                    name="quantity" placeholder="Example: 100"
+                                    min="1" max="10000" required>
+                            </div>
+
+                            <div class="shelter-request-field">
+                                <label for="requestLocation">Shelter location</label>
+                                <input type="text" id="requestLocation"
+                                    name="location" placeholder="City, district or area"
+                                    required maxlength="150">
+                            </div>
+
+                            <div class="shelter-request-field shelter-request-full">
+                                <label for="requestUrgency">Request urgency</label>
+                                <select id="requestUrgency" name="urgency" required>
+                                    <option value="NORMAL">Normal priority</option>
+                                    <option value="HIGH">High priority</option>
+                                    <option value="CRITICAL">Critical priority</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="flow-primary-button">
+                            Submit shelter request
+                        </button>
+
+                        <p id="shelterRequestMessage"
+                            class="shelter-request-message"
+                            role="status" aria-live="polite"></p>
+                    </form>
+                </article>
+
+                <!-- SUBMITTED SHELTER REQUESTS -->
+                <article class="panel shelter-request-list-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">COMMUNITY REQUEST TRACKER</span>
+                            <h2>Submitted supply requests</h2>
+                            <p>Requests received by the BlanketRun relief network.</p>
+                        </div>
+                        <span class="live-badge">REQUEST STATUS</span>
+                    </div>
+
+                    <div id="shelterRequestList" class="shelter-request-list">
+                        <div class="shelter-request-empty">
+                            <span>NO REQUESTS YET</span>
+                            <p>Submitted shelter requests will appear here.</p>
+                        </div>
+                    </div>
+
+                    <p class="map-disclaimer">
+                        Demo platform: submitting a request does not guarantee
+                        or arrange real-world supply delivery.
+                    </p>
+                </article>
+
+</section>
+
+            <section class="page climate-page" id="page-climate">
+                <div class="eyebrow">LIVE WEATHER / REGIONAL INTELLIGENCE</div>
+                <h1>Climate<span>Watch.</span></h1>
+                <p>Explore real-world weather conditions to support smarter winter relief planning.</p>
+
+                <div class="climate-toolbar">
+                    <input id="climateSearch" type="search"
+                           placeholder="Search a city or location..."
+                           aria-label="Search weather location">
+                    <button id="climateSearchBtn" type="button">SEARCH LOCATION</button>
+                    <button id="climateRefreshBtn" type="button">↻ REFRESH WEATHER</button>
+                </div>
+
+                <div class="climate-layer-controls">
+                    <span class="panel-kicker">MAP LAYERS</span>
+                    <button class="climate-layer active" data-layer="normal">Normal map</button>
+                    <button class="climate-layer" data-layer="precipitation">Rainfall radar</button>
+                    <button class="climate-layer" data-layer="satellite">Satellite</button>
+                </div>
+
+                <p id="climateTimelineLabel" class="climate-map-status">
+                    Loading weather map data...
+                </p>
+
+                <div class="climate-workspace">
+                    <article class="panel climate-map-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">GLOBAL WEATHER MAP</span>
+                                <h2>Live conditions</h2>
+                            </div>
+                            <span class="live-badge">WEATHER DATA</span>
+                        </div>
+                        <div id="climateMap" role="application"
+                             aria-label="Interactive live weather map"></div>
+                        <p class="map-disclaimer">
+                            Weather information is supplied by Open-Meteo.
+                            Map tiles © OpenStreetMap contributors.
+                        </p>
+                    </article>
+
+                    <article id="climateDetailsPanel" class="panel climate-details-panel">
+                        <span class="panel-kicker">SELECTED LOCATION</span>
+                        <h2 id="climateLocationName">Namakkal, Tamil Nadu</h2>
+                        <div id="climateWeatherIcon" class="climate-weather-icon">🌤️</div>
+                        <div class="climate-current-temp" id="climateTemperature">--°C</div>
+                        <p id="climateCondition">Loading weather conditions...</p>
+                        <p id="climateWeatherQuote" class="climate-weather-quote">Every day brings a new forecast.</p>
+                        <div class="climate-weather-facts">
+                            <div><small>Feels like</small><strong id="climateFeelsLike">--°C</strong></div>
+                            <div><small>Humidity</small><strong id="climateHumidity">--%</strong></div>
+                            <div><small>Wind</small><strong id="climateWind">-- km/h</strong></div>
+                            <div><small>Rain</small><strong id="climateRain">-- mm</strong></div>
+                            <div><small>Cloud cover</small><strong id="climateCloudCover">--%</strong></div>
+                            <div><small>Wind direction</small><strong id="climateWindDirection">--°</strong></div>
+                        </div>
+                        <p id="climateUpdatedAt" class="map-disclaimer">Waiting for weather data.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page intelligence-page" id="page-intelligence">
+                <div class="intelligence-hero">
+                    <div>
+                        <div class="eyebrow">✳ DECISION SUPPORT / EXPLAINABLE AI</div>
+                        <h1>Relief <span>Intelligence.</span></h1>
+                        <p>Understand where every blanket matters most. Every priority is backed by transparent data.</p>
+                    </div>
+                    <div class="intelligence-hero-art">
+                        <span class="intel-art-symbol">✳</span>
+                        <span class="intel-art-caption">NEED<br>ANALYSIS</span>
+                    </div>
+                </div>
+
+                <div class="intel-demo-note">
+                    <span>DEMO DATA</span>
+                    Rankings use illustrative shelter records and a transparent scoring formula.
+                </div>
+
+                <div class="intel-overview-grid">
+                    <article class="intel-stat">
+                        <span>MONITORED SHELTERS</span>
+                        <strong id="intelShelters">—</strong>
+                        <small>Across the demo network</small>
+                    </article>
+                    <article class="intel-stat">
+                        <span>PEOPLE AFFECTED</span>
+                        <strong id="intelPeople">—</strong>
+                        <small>People recorded in shelters</small>
+                    </article>
+                    <article class="intel-stat">
+                        <span>BLANKET SHORTAGE</span>
+                        <strong id="intelShortage">—</strong>
+                        <small>Estimated missing supplies</small>
+                    </article>
+                    <article class="intel-stat intel-stat-accent">
+                        <span>HIGHEST PRIORITY</span>
+                        <strong id="intelHighest">—</strong>
+                        <small id="intelHighestName">Awaiting analysis</small>
+                    </article>
+                </div>
+
+                <div class="intel-main-grid">
+                    <article class="panel intel-ranking-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">LIVE PRIORITY MODEL</span>
+                                <h2>Shelter priority ranking</h2>
+                            </div>
+                            <span class="live-badge">EXPLAINABLE</span>
+                        </div>
+                        <div class="intel-filter-row">
+                            <span>SHOW SHELTERS</span>
+                            <select id="intelFilter">
+                                <option value="all">All priority levels</option>
+                                <option value="critical">Critical</option>
+                                <option value="warning">High need</option>
+                                <option value="safe">Supported</option>
+                            </select>
+                        </div>
+                        <div id="intelRankingList" class="intel-ranking-list"></div>
+                    </article>
+
+                    <article class="panel intel-formula-panel">
+                        <span class="panel-kicker">HOW THE MODEL THINKS</span>
+                        <h2>Priority score formula</h2>
+                        <p class="intel-formula-intro">Each shelter receives a score out of 100. Higher scores mean more urgent needs.</p>
+
+                        <div class="intel-factor">
+                            <div><span>Supply shortage</span><strong>50%</strong></div>
+                            <div class="intel-factor-track"><i style="width:50%"></i></div>
+                            <small>How much of the required stock is missing.</small>
+                        </div>
+                        <div class="intel-factor">
+                            <div><span>People affected</span><strong>30%</strong></div>
+                            <div class="intel-factor-track"><i style="width:30%"></i></div>
+                            <small>Number of people depending on the shelter.</small>
+                        </div>
+                        <div class="intel-factor">
+                            <div><span>Urgency level</span><strong>20%</strong></div>
+                            <div class="intel-factor-track"><i style="width:20%"></i></div>
+                            <small>Scenario urgency assigned to the shelter.</small>
+                        </div>
+
+                        <div class="intel-formula-note">
+                            <strong>Transparent by design</strong>
+                            <p>This is a rule-based demonstration model, not a trained AI prediction system.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="panel intel-comparison-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">SUPPLY GAP ANALYSIS</span>
+                            <h2>Where supplies are needed</h2>
+                        </div>
+                        <span class="live-badge">BLANKETS</span>
+                    </div>
+                    <div id="intelShortageChart" class="intel-shortage-chart"></div>
+                </article>
+            </section>
+
+            <section class="page" id="page-simulator">
+                <div class="eyebrow">SCENARIO LABORATORY / DECISION ENGINE</div>
+                <h1>Emergency <span>Simulator.</span></h1>
+                <p>Model a winter emergency and test how limited relief supplies should be distributed.</p>
+
+                <div class="simulator-notice">
+                    <strong>DEMO SIMULATION</strong>
+                    <span>Illustrative shelter data and assumptions. This is not a live emergency system.</span>
+                </div>
+
+                <div class="simulator-layout">
+                    <article class="panel simulator-controls">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">SCENARIO CONFIGURATION</span>
+                                <h2>Emergency conditions</h2>
+                            </div>
+                            <span class="live-badge">INPUT</span>
+                        </div>
+
+                        <label class="sim-field">
+                            <span>Available emergency blankets</span>
+                            <input id="simBlankets" type="number" min="0" max="10000" value="200">
+                        </label>
+
+                        <label class="sim-field">
+                            <span>Additional people affected</span>
+                            <input id="simPeople" type="number" min="0" max="5000" value="100">
+                        </label>
+
+                        <label class="sim-field">
+                            <span>Emergency severity</span>
+                            <select id="simSeverity">
+                                <option value="0.7">Moderate</option>
+                                <option value="0.85" selected>High</option>
+                                <option value="1">Severe</option>
+                            </select>
+                        </label>
+
+                        <label class="sim-field">
+                            <span>Volunteer teams</span>
+                            <input id="simVolunteers" type="number" min="0" max="100" value="4">
+                        </label>
+
+                        <button class="primary-action" id="runSimulation" type="button">
+                            ◉ Run emergency simulation
+                        </button>
+                        <p class="sim-help">Change the inputs and run again to compare scenarios.</p>
+                    </article>
+
+                    <article class="panel simulator-overview">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-kicker">LIVE SCENARIO OUTPUT</span>
+                                <h2>Relief allocation overview</h2>
+                            </div>
+                            <span class="live-badge" id="simStatus">NOT RUN</span>
+                        </div>
+
+                        <div class="sim-metrics">
+                            <div class="sim-metric">
+                                <span>BLANKETS ALLOCATED</span>
+                                <strong id="simAllocated">—</strong>
+                            </div>
+                            <div class="sim-metric">
+                                <span>REMAINING SHORTAGE</span>
+                                <strong id="simShortage">—</strong>
+                            </div>
+                            <div class="sim-metric">
+                                <span>PEOPLE AFFECTED</span>
+                                <strong id="simAffected">—</strong>
+                            </div>
+                            <div class="sim-metric">
+                                <span>EST. RESPONSE TIME</span>
+                                <strong id="simResponseTime">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="sim-result-message" id="simMessage">
+                            Configure an emergency scenario and run the simulation to see the recommended allocation.
+                        </div>
+                    </article>
+                </div>
+
+                <article class="panel sim-allocation-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-kicker">PRIORITY-BASED DISTRIBUTION</span>
+                            <h2>Shelter allocation plan</h2>
+                        </div>
+                        <span class="live-badge" id="simShelterCount">4 SHELTERS</span>
+                    </div>
+                    <div id="simAllocationResults" class="sim-allocation-results">
+                        <div class="sim-empty">Your allocation results will appear here after the simulation.</div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="page supply-flow-page" id="page-flow">
+                <div class="flow-hero">
+                    <div>
+                        <div class="eyebrow">LOGISTICS · LIVE SUPPLY NETWORK</div>
+                        <h1>Supply <span>Flow.</span></h1>
+                        <p>Every contribution has a journey. Track supplies from donor registration to verified shelter handover.</p>
+                    </div>
+                    <div class="flow-hero-art" aria-hidden="true">
+                        <div class="flow-orbit orbit-one"></div>
+                        <div class="flow-orbit orbit-two"></div>
+                        <div class="flow-art-icon">⇄</div>
+                        <span class="flow-art-label">WARMTH IN MOTION</span>
+                    </div>
+                </div>
+
+                <div class="flow-stats">
+                    <article class="flow-stat"><span>REGISTERED DONATIONS</span><strong id="flowDonationCount">0</strong><small>Contributions received</small></article>
+                    <article class="flow-stat"><span>AVAILABLE UNITS</span><strong id="flowUnitCount">0</strong><small>Awaiting collection</small></article>
+                    <article class="flow-stat"><span>IN TRANSIT</span><strong id="flowTransitCount">0</strong><small>Active deliveries</small></article>
+                    <article class="flow-stat"><span>VERIFIED HANDOVERS</span><strong id="flowVerifiedCount">0</strong><small>Confirmed by shelters</small></article>
+                </div>
+
+                <div class="flow-section-heading">
+                    <div><span class="panel-kicker">01 · CONTRIBUTE TO THE NETWORK</span><h2>Register a donation</h2></div>
+                    <span class="flow-live-label">LOCAL DEMO</span>
+                </div>
+
+                <div class="flow-workspace">
+                    <form class="flow-donation-form" id="flowDonationForm">
+                        <label for="flowDonorName">Donor name</label>
+                        <input id="flowDonorName" name="donor" maxlength="60" placeholder="Your name or organisation" required>
+
+                        <label for="flowItemType">Supply type</label>
+                        <select id="flowItemType" name="item" required>
+                            <option value="Blankets">Blankets</option>
+                            <option value="Jackets">Jackets</option>
+                            <option value="Winter kits">Winter kits</option>
+                        </select>
+
+                        <label for="flowQuantity">Quantity</label>
+                        <input id="flowQuantity" name="quantity" type="number" min="1" max="10000" placeholder="e.g. 25" required>
+
+                        <label for="flowLocation">Pickup location</label>
+                        <input id="flowLocation" name="location" maxlength="100" placeholder="City or pickup area" required>
+
+                        <button class="flow-primary-button" type="submit">REGISTER CONTRIBUTION ↗</button>
+                        <p class="flow-form-note">Contributions are stored by the local backend. Collection, transit and handover are simulated; no real pickup is arranged.</p>
+                    </form>
+
+                    <aside class="flow-process-card">
+                        <span class="panel-kicker">THE JOURNEY</span>
+                        <h3>From generosity to warmth.</h3>
+                        <div class="flow-process-step"><span>01</span><div><strong>Donation registered</strong><small>Contribution enters the network</small></div></div>
+                        <div class="flow-process-step"><span>02</span><div><strong>Collection assigned</strong><small>Supply is prepared for pickup</small></div></div>
+                        <div class="flow-process-step"><span>03</span><div><strong>Volunteer in transit</strong><small>Supplies travel to a shelter</small></div></div>
+                        <div class="flow-process-step"><span>04</span><div><strong>Shelter handover</strong><small>Receipt is confirmed and verified</small></div></div>
+                    </aside>
+                </div>
+
+                <div class="flow-section-heading">
+                    <div><span class="panel-kicker">02 · NETWORK INVENTORY</span><h2>Contribution ledger</h2></div>
+                    <span id="flowLedgerCount" class="flow-live-label">0 RECORDS</span>
+                </div>
+                <div id="flowDonationLedger" class="flow-ledger">
+                    <div class="flow-empty">No contributions yet. Register the first donation to start the supply journey.</div>
+                </div>
+                <p class="flow-disclaimer">Transparency note: this is a local demonstration. Pickup, transit and handover statuses are simulated and are not proof of a real-world delivery.</p>
+            </section>
+
+            <section class="page volunteer-missions-page" id="page-missions">
+
+                <div class="mission-hero">
+                    <div class="mission-hero-copy">
+                        <div class="eyebrow">FIELD OPERATIONS / DISPATCH NETWORK</div>
+                        <h1>Volunteer <span>Missions.</span></h1>
+                        <p>Every pickup moves essential winter supplies closer to someone who needs warmth.</p>
+                        <div class="mission-live-label">
+                            <span class="mission-live-dot"></span>
+                            LOCAL DEMO DISPATCH NETWORK
+                        </div>
+                    </div>
+
+                    <div class="mission-hero-art" aria-hidden="true">
+                        <div class="mission-route-ring mission-ring-one"></div>
+                        <div class="mission-route-ring mission-ring-two"></div>
+                        <div class="mission-route-line"></div>
+                        <div class="mission-route-node mission-node-a">D</div>
+                        <div class="mission-route-node mission-node-b">V</div>
+                        <div class="mission-route-node mission-node-c">S</div>
+                        <div class="mission-route-core">⌖</div>
+                        <span class="mission-art-caption">FIELD<br>DISPATCH</span>
+                    </div>
+                </div>
+
+                <div class="mission-stats">
+                    <article class="mission-stat">
+                        <span>OPEN MISSIONS</span>
+                        <strong id="missionOpenCount">0</strong>
+                        <small>Awaiting a volunteer</small>
+                    </article>
+                    <article class="mission-stat">
+                        <span>ACTIVE PICKUPS</span>
+                        <strong id="missionActiveCount">0</strong>
+                        <small>Claimed or in transit</small>
+                    </article>
+                    <article class="mission-stat">
+                        <span>COMPLETED</span>
+                        <strong id="missionCompleteCount">0</strong>
+                        <small>Verified demo records</small>
+                    </article>
+                </div>
+
+                <div class="mission-workspace">
+                    <section class="mission-identity-panel">
+                        <div class="mission-section-heading">
+                            <span class="eyebrow">VOLUNTEER IDENTIFICATION</span>
+                            <span class="mission-panel-icon">♧</span>
+                        </div>
+                        <h2>Who's on the ground?</h2>
+                        <p>Enter a volunteer name before claiming a mission.</p>
+                        <label for="missionVolunteerName">VOLUNTEER NAME</label>
+                        <input id="missionVolunteerName" type="text" maxlength="50" placeholder="Enter your name">
+                        <div class="mission-identity-note">Demo identity only. No account or real assignment is created.</div>
+                    </section>
+
+                    <section class="mission-board-panel">
+                        <div class="mission-board-heading">
+                            <div>
+                                <span class="eyebrow">LIVE FIELD QUEUE</span>
+                                <h2>Mission Board</h2>
+                            </div>
+                            <span class="mission-board-count" id="missionBoardCount">0 TASKS</span>
+                        </div>
+                        <div id="missionBoard" class="mission-board">
+                            <div class="mission-empty">Loading field missions...</div>
+                        </div>
+                    </section>
+                </div>
+
+                <p class="mission-disclaimer">Transparency note: donations, volunteer claims and mission progress are stored in the local demo API. No real-world pickup or physical delivery is arranged or independently verified.</p>
+            </section>
+
+            <section class="page impact-passport-page" id="page-impact">
+
+                <div class="impact-hero">
+                    <div class="impact-hero-copy">
+                        <div class="eyebrow">TRANSPARENT ACCOUNTABILITY / 2026</div>
+                        <h1>Your Impact.<br><span>Made Visible.</span></h1>
+                        <p>Every contribution leaves a trace. Every verified handover becomes part of a community story.</p>
+                        <div class="impact-verified-label">
+                            <span></span> VERIFIED CONTRIBUTION RECORDS
+                        </div>
+                    </div>
+
+                    <div class="impact-seal">
+                        <div class="impact-seal-inner">
+                            <span class="impact-seal-star">✳</span>
+                            <strong>WARMTH<br>DELIVERED</strong>
+                            <small>BLANKETRUN · 2026</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR RELIEF FOOTPRINT</span>
+                        <h2>Impact at a glance.</h2>
+                    </div>
+                    <span class="impact-local-tag">LOCAL DEMO RECORDS</span>
+                </div>
+
+                <div class="impact-stats">
+                    <article class="impact-stat">
+                        <span>TOTAL CONTRIBUTIONS</span>
+                        <strong id="impactContributionCount">0</strong>
+                        <small>Registered donations</small>
+                    </article>
+                    <article class="impact-stat">
+                        <span>SUPPLIES CONTRIBUTED</span>
+                        <strong id="impactUnitsCount">0</strong>
+                        <small>Across all supply types</small>
+                    </article>
+                    <article class="impact-stat">
+                        <span>VERIFIED HANDOVERS</span>
+                        <strong id="impactVerifiedCount">0</strong>
+                        <small>Completed demo journeys</small>
+                    </article>
+                    <article class="impact-stat">
+                        <span>VOLUNTEER MISSIONS</span>
+                        <strong id="impactVolunteerCount">0</strong>
+                        <small>Assigned volunteer records</small>
+                    </article>
+                </div>
+
+                <div class="impact-main-grid">
+                    <section class="impact-profile-card">
+                        <div class="impact-card-top">
+                            <span class="eyebrow">COMMUNITY IMPACT PROFILE</span>
+                            <span class="impact-profile-symbol">♧</span>
+                        </div>
+                        <div class="impact-avatar">❄</div>
+                        <span class="impact-profile-kicker">CONTRIBUTOR</span>
+                        <h2 id="impactContributorName">BlanketRun Community</h2>
+                        <p>Community contributions help move winter supplies towards people who need them.</p>
+                        <div class="impact-profile-divider"></div>
+                        <div class="impact-profile-detail">
+                            <span>COMMUNITY CONTRIBUTION RECORDS</span>
+                            <strong id="impactProfileRecords">0</strong>
+                        </div>
+                        <div class="impact-profile-detail">
+                            <span>VERIFICATION STATUS</span>
+                            <strong id="impactProfileStatus">AWAITING RECORDS</strong>
+                        </div>
+                    </section>
+
+                    <section class="impact-ledger-panel">
+                        <div class="impact-ledger-heading">
+                            <div>
+                                <span class="eyebrow">THE PROOF OF CONTRIBUTION</span>
+                                <h2>Verified impact ledger.</h2>
+                            </div>
+                            <span id="impactLedgerCount">0 RECORDS</span>
+                        </div>
+                        <div id="impactLedger" class="impact-ledger">
+                            <div class="impact-empty">Loading contribution records...</div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="impact-note">
+                    <strong>Transparency matters.</strong>
+                    These records reflect activity saved by the local demo backend. A VERIFIED status represents a completed simulation, not independent proof of a physical delivery or shelter receipt.
+                </div>
+
+            </section>
+
+            <section class="page support-page" id="page-support">
+                <div class="support-hero">
+                    <div class="support-hero-copy">
+                        <span class="eyebrow">BLANKETRUN COMMUNITY CARE</span>
+                        <h1>We're here to <span>help.</span></h1>
+                        <p>Find guidance, understand the relief network and learn how to make every contribution count.</p>
+                    </div>
+                    <div class="support-hero-art" aria-hidden="true">
+                        <span>❄</span>
+                        <strong>HELP<br>WITH<br>WARMTH</strong>
+                        <small>COMMUNITY SUPPORT CENTRE</small>
+                    </div>
+                </div>
+                <div class="support-section-heading">
+                    <span class="eyebrow">GETTING STARTED</span>
+                    <h2>How can we help you?</h2>
+                    <p>Choose a guide to understand each part of the relief network.</p>
+                </div>
+                <div class="support-guide-grid">
+                    <article class="support-guide-card">
+                        <span class="support-guide-icon">♡</span>
+                        <h3>For donors</h3>
+                        <p>Learn how to register blankets, jackets and winter kits and follow their progress.</p>
+                        <button onclick="showPage('flow')">Explore Supply Flow ↗</button>
+                    </article>
+                    <article class="support-guide-card">
+                        <span class="support-guide-icon">⌂</span>
+                        <h3>For shelters</h3>
+                        <p>Understand shelter shortages, priority scores and how urgent needs are identified.</p>
+                        <button onclick="showPage('radar')">Explore Warmth Radar ↗</button>
+                    </article>
+                    <article class="support-guide-card">
+                        <span class="support-guide-icon">◇</span>
+                        <h3>For volunteers</h3>
+                        <p>Learn how to claim a mission and follow its collection and delivery stages.</p>
+                        <button onclick="showPage('missions')">Explore Missions ↗</button>
+                    </article>
+                </div>
+                <div class="support-lower-grid">
+                    <section class="support-faq-panel">
+                        <span class="eyebrow">COMMON QUESTIONS</span>
+                        <h2>Frequently asked questions</h2>
+                        <details>
+                            <summary>Is BlanketRun connected to a live relief network?</summary>
+                            <p>No. This version is a demonstration. Donation and shelter request records are saved by the local demo backend. No live relief network or emergency feed is connected.</p>
+                        </details>
+                        <details>
+                            <summary>Does registering a donation arrange a real pickup?</summary>
+                            <p>No. Registration and mission stages demonstrate the workflow. They do not arrange physical collection or delivery.</p>
+                        </details>
+                        <details>
+                            <summary>What does VERIFIED mean?</summary>
+                            <p>It means the delivery workflow reached its final simulated stage. It is not independent proof of physical receipt.</p>
+                        </details>
+                        <details>
+                            <summary>How are shelter priorities calculated?</summary>
+                            <p>The demonstration uses supply shortage, people affected and urgency to calculate an explainable priority score.</p>
+                        </details>
+                        <details>
+                            <summary>Where is my activity saved?</summary>
+                            <p>Donations and shelter requests are saved by the local demo backend. Some interface data is cached in this browser. Clearing browser data may remove browser-only information.</p>
+                        </details>
+                    </section>
+                    <aside class="support-contact-panel">
+                        <span class="support-contact-icon">✳</span>
+                        <span class="eyebrow">NEED MORE GUIDANCE?</span>
+                        <h2>Let's make relief easier.</h2>
+                        <p>Use the guides and workspace links on this page to explore the demonstration safely.</p>
+                        <div class="support-status"><span></span>Demo help centre available</div>
+                        <small>This is a demo help centre. No live support channel is connected yet.</small>
+                    </aside>
+                </div>
+            </section>
+
+            <footer class="app-footer">
+                <span>❄ BLANKETRUN · WINTER RELIEF COMMAND</span>
+                <span>BUILT FOR COMMUNITY-POWERED RELIEF</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script src="app.js"></script>
+<script type="module" src="earth-clock.js"></script>
+</body>
+</html>
