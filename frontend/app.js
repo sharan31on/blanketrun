@@ -1037,7 +1037,7 @@ function renderVolunteerMissions() {
     $("missionOpenCount").textContent = open.length;
     $("missionActiveCount").textContent = active.length;
     $("missionCompleteCount").textContent = completed.length;
-    $("missionBoardCount").textContent = `${donations.length} TASKS`;
+    $("missionBoardCount").textContent = `${open.length + active.length} ACTIVE TASKS · ${completed.length} COMPLETED`;
 
     if (donations.length === 0) {
         board.innerHTML = `

@@ -1,4 +1,6 @@
 import json
+import logging
+from decimal import Decimal
 import os
 import uuid
 from pathlib import Path
@@ -61,6 +63,12 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def json_serializer(value):
+    if isinstance(value, Decimal):
+        return int(value) if value % 1 == 0 else float(value)
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
+
+
 def response(status, data):
     return {
         "statusCode": status,
@@ -70,7 +78,7 @@ def response(status, data):
             "Access-Control-Allow-Headers": "Content-Type",
             "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
         },
-        "body": json.dumps(data),
+        "body": json.dumps(data, default=json_serializer),
     }
 
 
@@ -377,6 +385,7 @@ def lambda_handler(event, context):
         return response(400, {"error": str(error)})
 
     except Exception:
+        logging.exception("BlanketRun API request failed")
         # Keep internal details out of API responses.
         return response(500, {"error": "Internal server error"})
 
