@@ -20,10 +20,27 @@
 
     <aside class="sidebar">
         <a class="brand" href="#" onclick="showPage('command');return false;">
-            <span class="brand-mark">❄</span>
+            <span class="brand-mark">
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <path d="M12 39 A28 28 0 0 1 68 39"
+                          fill="none" stroke="#D9B66B" stroke-width="4"
+                          stroke-linecap="round"/>
+                    <path d="M40 4 L43 11 L50 14 L43 17 L40 24 L37 17 L30 14 L37 11 Z"
+                          fill="#D9B66B"/>
+                    <circle cx="40" cy="29" r="6" fill="#244F40"/>
+                    <path d="M27 43 Q29 34 40 35 Q51 34 53 43 Q47 49 40 49 Q33 49 27 43Z"
+                          fill="#244F40"/>
+                    <path d="M9 43 Q18 54 32 59 Q37 61 40 54 Q43 61 48 59 Q62 54 71 43"
+                          fill="none" stroke="#244F40" stroke-width="6"
+                          stroke-linecap="round"/>
+                    <path d="M9 43 Q7 53 18 64 Q27 72 40 73 Q53 72 62 64 Q73 53 71 43"
+                          fill="none" stroke="#244F40" stroke-width="5"
+                          stroke-linecap="round"/>
+                </svg>
+            </span>
             <span class="brand-name">
                 BlanketRun
-                <span class="brand-subtitle">RELIEF INTELLIGENCE</span>
+                <span class="brand-subtitle">WINTER RELIEF NETWORK</span>
             </span>
         </a>
 
@@ -282,9 +299,24 @@
 
             <section class="page" id="page-radar">
 
-                <div class="eyebrow">GEOSPATIAL INTELLIGENCE / DEMO DATA</div>
-                <h1>Warmth <span>Radar.</span></h1>
-                <p>Identify supply gaps and discover which shelters need support first.</p>
+                <header class="radar-hero">
+                    <div class="radar-hero-copy">
+                        <span class="radar-hero-label">GEOSPATIAL INTELLIGENCE / DEMO DATA</span>
+                        <h1>Warmth <span>Radar.</span></h1>
+                        <p>Identify supply gaps and discover which shelters need support first.</p>
+                        <div class="radar-hero-foot">
+                            <span class="radar-status-dot"></span>
+                            REGIONAL SHELTER MONITORING
+                        </div>
+                    </div>
+                    <div class="radar-hero-graphic" aria-hidden="true">
+                        <div class="radar-hero-sweep"></div>
+                        <span class="radar-signal signal-one"></span>
+                        <span class="radar-signal signal-two"></span>
+                        <span class="radar-signal signal-three"></span>
+                        <span class="radar-hero-core"></span>
+                    </div>
+                </header>
 
                 <div class="radar-summary">
                     <article class="metric-card">
@@ -496,9 +528,26 @@
 </section>
 
             <section class="page climate-page" id="page-climate">
-                <div class="eyebrow">LIVE WEATHER / REGIONAL INTELLIGENCE</div>
-                <h1>Climate<span>Watch.</span></h1>
-                <p>Explore real-world weather conditions to support smarter winter relief planning.</p>
+                <header class="climate-hero">
+                    <div class="climate-hero-content">
+                        <span class="climate-hero-kicker">ATMOSPHERIC INTELLIGENCE / LIVE WEATHER</span>
+                        <h1>Climate<span>Watch.</span></h1>
+                        <p>Explore real-world weather conditions to support smarter winter relief planning.</p>
+                        <div class="climate-hero-meta">
+                            <span class="climate-live-indicator"></span>
+                            WEATHER OBSERVATION NETWORK
+                            <span class="climate-meta-divider">/</span>
+                            GLOBAL COVERAGE
+                        </div>
+                    </div>
+                    <div class="climate-hero-orbit" aria-hidden="true">
+                        <div class="climate-orbit-ring orbit-ring-one"></div>
+                        <div class="climate-orbit-ring orbit-ring-two"></div>
+                        <div class="climate-orbit-ring orbit-ring-three"></div>
+                        <span class="climate-orbit-point"></span>
+                        <span class="climate-orbit-core">☁</span>
+                    </div>
+                </header>
 
                 <div class="climate-toolbar">
                     <input id="climateSearch" type="search"
@@ -659,9 +708,14 @@
             </section>
 
             <section class="page" id="page-simulator">
-                <div class="eyebrow">SCENARIO LABORATORY / DECISION ENGINE</div>
-                <h1>Emergency <span>Simulator.</span></h1>
-                <p>Model a winter emergency and test how limited relief supplies should be distributed.</p>
+                <header class="simulator-hero">
+                    <div class="simulator-hero-content">
+                        <span class="simulator-hero-label">WINTER RELIEF  /  EMERGENCY RESPONSE</span>
+                        <h1>Emergency <span>Simulator.</span></h1>
+                        <p>Model a winter emergency and test how limited relief supplies should be distributed.</p>
+                        <span class="simulator-hero-caption">PLAN  /  PRIORITIZE  /  PROTECT</span>
+                    </div>
+                </header>
 
                 <div class="simulator-notice">
                     <strong>DEMO SIMULATION</strong>
@@ -759,7 +813,7 @@
             <section class="page supply-flow-page" id="page-flow">
                 <div class="flow-hero">
                     <div>
-                        <div class="eyebrow">LOGISTICS · LIVE SUPPLY NETWORK</div>
+                        <div class="eyebrow">LOGISTICS · AWS-BACKED SUPPLY RECORDS</div>
                         <h1>Supply <span>Flow.</span></h1>
                         <p>Every contribution has a journey. Track supplies from donor registration to verified shelter handover.</p>
                     </div>
@@ -780,7 +834,7 @@
 
                 <div class="flow-section-heading">
                     <div><span class="panel-kicker">01 · CONTRIBUTE TO THE NETWORK</span><h2>Register a donation</h2></div>
-                    <span class="flow-live-label">LOCAL DEMO</span>
+                    <span class="flow-live-label">AWS CONNECTED</span>
                 </div>
 
                 <div class="flow-workspace">
@@ -802,7 +856,7 @@
                         <input id="flowLocation" name="location" maxlength="100" placeholder="City or pickup area" required>
 
                         <button class="flow-primary-button" type="submit">REGISTER CONTRIBUTION ↗</button>
-                        <p class="flow-form-note">Contributions are stored by the local backend. Collection, transit and handover are simulated; no real pickup is arranged.</p>
+                        <p class="flow-form-note">Contributions are stored in AWS DynamoDB. Collection, transit and handover are simulated; no real pickup is arranged.</p>
                     </form>
 
                     <aside class="flow-process-card">
@@ -822,7 +876,7 @@
                 <div id="flowDonationLedger" class="flow-ledger">
                     <div class="flow-empty">No contributions yet. Register the first donation to start the supply journey.</div>
                 </div>
-                <p class="flow-disclaimer">Transparency note: this is a local demonstration. Pickup, transit and handover statuses are simulated and are not proof of a real-world delivery.</p>
+                <p class="flow-disclaimer">Transparency note: donation records are stored in AWS DynamoDB. Pickup, transit and handover statuses are simulated and are not proof of a real-world delivery.</p>
             </section>
 
             <section class="page volunteer-missions-page" id="page-missions">
@@ -834,7 +888,7 @@
                         <p>Every pickup moves essential winter supplies closer to someone who needs warmth.</p>
                         <div class="mission-live-label">
                             <span class="mission-live-dot"></span>
-                            LOCAL DEMO DISPATCH NETWORK
+                            DEMO DISPATCH WORKFLOW
                         </div>
                     </div>
 
@@ -895,7 +949,7 @@
                     </section>
                 </div>
 
-                <p class="mission-disclaimer">Transparency note: donations, volunteer claims and mission progress are stored in the local demo API. No real-world pickup or physical delivery is arranged or independently verified.</p>
+                <p class="mission-disclaimer">Transparency note: donation and volunteer mission updates are stored in AWS DynamoDB. Pickup and delivery are simulated and are not independently verified.</p>
             </section>
 
             <section class="page impact-passport-page" id="page-impact">
@@ -924,7 +978,7 @@
                         <span class="eyebrow">YOUR RELIEF FOOTPRINT</span>
                         <h2>Impact at a glance.</h2>
                     </div>
-                    <span class="impact-local-tag">LOCAL DEMO RECORDS</span>
+                    <span class="impact-local-tag">AWS-BACKED RECORDS</span>
                 </div>
 
                 <div class="impact-stats">
@@ -987,7 +1041,7 @@
 
                 <div class="impact-note">
                     <strong>Transparency matters.</strong>
-                    These records reflect activity saved by the local demo backend. A VERIFIED status represents a completed simulation, not independent proof of a physical delivery or shelter receipt.
+                    These records are stored in AWS DynamoDB. A VERIFIED status represents a completed simulation, not independent proof of a physical delivery or shelter receipt.
                 </div>
 
             </section>
@@ -1036,7 +1090,7 @@
                         <h2>Frequently asked questions</h2>
                         <details>
                             <summary>Is BlanketRun connected to a live relief network?</summary>
-                            <p>No. This version is a demonstration. Donation and shelter request records are saved by the local demo backend. No live relief network or emergency feed is connected.</p>
+                            <p>No. This version is a demonstration. Donation and shelter request records are stored in AWS DynamoDB. No live relief network or emergency feed is connected.</p>
                         </details>
                         <details>
                             <summary>Does registering a donation arrange a real pickup?</summary>
@@ -1052,7 +1106,7 @@
                         </details>
                         <details>
                             <summary>Where is my activity saved?</summary>
-                            <p>Donations and shelter requests are saved by the local demo backend. Some interface data is cached in this browser. Clearing browser data may remove browser-only information.</p>
+                            <p>Donations and shelter requests are stored in AWS DynamoDB. Some interface data is cached in this browser. Clearing browser data may remove browser-only information.</p>
                         </details>
                     </section>
                     <aside class="support-contact-panel">

@@ -3685,7 +3685,7 @@ body.app-body {
 #page-simulator .live-badge {
     background: #E9EFE3 !important;
     border: 1px solid #D3DFCE !important;
-    color: #42644B !important;
+/    color: #42644B !important;
 }
 
 /* Result metrics */
@@ -5982,7 +5982,7 @@ body.app-body {
 /* FINAL — FULL LANDSCAPE WINTER CABIN */
 #page-command .warmth-story-art {
     background-color: #e8edf0 !important;
-    background-image: url("assets/winter-cabin-landscape.jpg") !important;
+    background-image: url("assets/blankets-landscape.jpg") !important;
     background-size: 100% 100% !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -5997,15 +5997,16 @@ body.app-body {
 
 /* 1. RELIEF INTELLIGENCE */
 #page-intelligence .intelligence-hero-art {
-    width: 250px !important;
-    height: 175px !important;
-    flex: 0 0 250px !important;
-    border-radius: 20px !important;
+    width: 300px !important;
+    height: 190px !important;
+    flex: 0 0 300px !important;
+    border-radius: 18px !important;
     background:
-        linear-gradient(0deg, rgba(27,48,37,.12), transparent 55%),
-        url("assets/winter-hero.png") center / cover no-repeat !important;
+        linear-gradient(0deg, rgba(24,47,34,.20), rgba(24,47,34,.02)),
+        url("assets/blankets-landscape.jpg") center / cover no-repeat !important;
     border: 1px solid #D5DDCE !important;
-    box-shadow: 0 12px 28px rgba(48,70,48,.14) !important;
+    box-shadow: 0 14px 30px rgba(48,70,48,.16) !important;
+    overflow: hidden !important;
 }
 #page-intelligence .intelligence-hero-art > * {
     display: none !important;
@@ -6048,7 +6049,7 @@ body.app-body {
     border-radius: 20px !important;
     background:
         linear-gradient(0deg, rgba(24,47,34,.28), transparent 60%),
-        url("assets/relief-volunteers.jpg") center / cover no-repeat !important;
+        url("assets/blankets-landscape.jpg") center / cover no-repeat !important;
     border: 1px solid #D5DDCE !important;
     box-shadow: 0 12px 28px rgba(48,70,48,.14) !important;
     overflow: hidden !important;
@@ -6061,7 +6062,7 @@ body.app-body {
 #page-impact .impact-hero {
     background:
         linear-gradient(90deg, rgba(242,235,221,.97) 0%, rgba(232,235,221,.90) 53%, rgba(232,235,221,.28) 100%),
-        url("assets/winter-cabin-landscape.jpg") center / cover no-repeat !important;
+        url("assets/blankets-landscape.jpg") center / cover no-repeat !important;
     border: 1px solid #DCE1D3 !important;
 }
 
@@ -6120,7 +6121,7 @@ body.app-body {
     height: 180px !important;
     min-height: 180px !important;
     flex: 0 0 270px !important;
-    background-image: url("assets/donation-supplies-landscape.jpg") !important;
+    background-image: url("assets/blankets-landscape.jpg") !important;
     background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -7472,4 +7473,1737 @@ body.app-body {
     letter-spacing: -4px !important;
     color: #ffffff !important;
     text-shadow: 0 4px 20px rgba(0,0,0,.8) !important;
+}
+
+
+
+
+
+/* BLANKETRUN — PREMIUM RELIEF BRAND */
+.sidebar a.brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 13px !important;
+    padding: 10px 8px 35px !important;
+}
+
+.sidebar a.brand .brand-mark {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    display: grid !important;
+    place-items: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.sidebar a.brand .brand-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sidebar a.brand .brand-name {
+    color: #244F40 !important;
+    font-family: Georgia, serif !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.6px !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar a.brand .brand-subtitle {
+    color: #668477 !important;
+    font-family: sans-serif !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.4px !important;
+    margin-top: 5px !important;
+}
+
+/* BLANKETRUN — ANIMATED WINTER RELIEF SCENE */
+#page-command .snapshot-banner {
+    position: relative !important;
+    min-height: 185px !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    border-radius: 16px !important;
+    background:
+        linear-gradient(105deg, rgba(15,43,34,.96), rgba(35,75,57,.82) 48%, rgba(207,190,151,.35)),
+        linear-gradient(145deg, #183d30, #d8c9a9) !important;
+}
+
+#page-command .snapshot-art {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#page-command .snapshot-art::before {
+    content: "";
+    position: absolute;
+    inset: -100px 0;
+    background-image:
+        radial-gradient(3px 3px at 10% 20%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 30% 70%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 55% 35%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 75% 80%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 90% 15%, #fff 98%, transparent);
+    background-size: 180px 180px;
+    opacity: .75;
+    animation: blanketSnowfall 12s linear infinite;
+}
+
+#page-command .snapshot-art::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 8%;
+    top: -75px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,218,145,.48), rgba(255,218,145,.08) 48%, transparent 70%);
+    animation: blanketGlow 4s ease-in-out infinite alternate;
+}
+
+#page-command .snapshot-sun {
+    width: 62px !important;
+    height: 62px !important;
+    right: 17% !important;
+    top: 25px !important;
+    background: #ffe1a0 !important;
+    box-shadow: 0 0 28px 10px rgba(255,211,132,.35);
+    animation: blanketSunPulse 4s ease-in-out infinite;
+}
+
+#page-command .snapshot-hill.hill-one {
+    background: #91a99a !important;
+    height: 105px !important;
+    bottom: -72px !important;
+    animation: blanketHillFloat 7s ease-in-out infinite alternate;
+}
+
+#page-command .snapshot-hill.hill-two {
+    background: #476f5b !important;
+    height: 115px !important;
+    bottom: -83px !important;
+    animation: blanketHillFloat 9s ease-in-out infinite alternate-reverse;
+}
+
+#page-command .snapshot-home {
+    right: 19% !important;
+    bottom: 17px !important;
+    color: #fff0c9 !important;
+    font-size: 58px !important;
+    text-shadow: 0 0 12px #ffd58b, 0 0 30px rgba(255,207,119,.8) !important;
+    animation: blanketShelterGlow 3s ease-in-out infinite alternate;
+}
+
+#page-command .snapshot-caption {
+    position: relative !important;
+    z-index: 4 !important;
+    color: #fff9ec !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+
+#page-command .snapshot-caption > span {
+    color: #e4d2a6 !important;
+}
+
+#page-command .snapshot-caption strong {
+    color: #fff9ec !important;
+}
+
+#page-command .snapshot-caption small {
+    color: #e0e8df !important;
+}
+
+@keyframes blanketSnowfall {
+    from { transform: translateY(-30px); }
+    to { transform: translateY(100px); }
+}
+
+@keyframes blanketGlow {
+    from { opacity: .55; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes blanketSunPulse {
+    from { box-shadow: 0 0 20px 5px rgba(255,211,132,.25); }
+    to { box-shadow: 0 0 35px 15px rgba(255,211,132,.45); }
+}
+
+@keyframes blanketHillFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-7px); }
+}
+
+@keyframes blanketShelterGlow {
+    from { text-shadow: 0 0 8px #ffd58b; }
+    to { text-shadow: 0 0 22px #ffd58b, 0 0 35px rgba(255,207,119,.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-command .snapshot-art::before,
+    #page-command .snapshot-art::after,
+    #page-command .snapshot-sun,
+    #page-command .snapshot-hill,
+    #page-command .snapshot-home {
+        animation: none !important;
+    }
+}
+
+/* ==========================================
+   BLANKETRUN — IMPACT PASSPORT SIGNATURE
+   Scoped exclusively to #page-impact
+========================================== */
+
+#page-impact .impact-hero {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    min-height: 285px;
+    padding: 42px 48px !important;
+    background:
+        radial-gradient(ellipse at 78% 48%, rgba(208,174,105,.22), transparent 34%),
+        linear-gradient(115deg, #F5F1E6 0%, #E9EBDD 58%, #DDE7D9 100%) !important;
+    border: 1px solid #D7DCCB !important;
+    border-radius: 24px !important;
+}
+
+#page-impact .impact-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 310px;
+    height: 310px;
+    right: 7%;
+    top: -135px;
+    border: 1px solid rgba(150,123,75,.22);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 18px rgba(150,123,75,.035),
+        0 0 0 38px rgba(150,123,75,.03),
+        0 0 0 60px rgba(150,123,75,.025);
+}
+
+#page-impact .impact-hero::after {
+    content: "✳  WINTER RELIEF NETWORK  ✳";
+    position: absolute;
+    right: 42px;
+    bottom: 24px;
+    color: rgba(83,105,76,.5);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+#page-impact .impact-hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 590px;
+}
+
+#page-impact .impact-verified-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    margin-top: 12px;
+    color: #42634D !important;
+    background: rgba(255,255,255,.62);
+    border: 1px solid #CCD8C7;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+#page-impact .impact-verified-label span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #71966A;
+    box-shadow: 0 0 0 4px rgba(113,150,106,.13);
+}
+
+#page-impact .impact-seal {
+    position: relative !important;
+    z-index: 2;
+    width: 174px !important;
+    height: 174px !important;
+    flex: 0 0 174px !important;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        #B99A5D 0deg 5deg,
+        #E8D5A5 5deg 10deg
+    ) !important;
+    box-shadow:
+        0 12px 30px rgba(93,77,43,.17),
+        0 0 0 8px rgba(255,255,255,.42);
+    animation: impact-seal-arrive .8s ease-out both;
+}
+
+#page-impact .impact-seal-inner {
+    width: 148px !important;
+    height: 148px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 35%, #FFF8E8, #E9D9B3 78%) !important;
+    box-shadow: inset 0 0 0 4px rgba(153,120,62,.13);
+}
+
+#page-impact .impact-seal-star {
+    color: #9A7840 !important;
+    font-size: 23px !important;
+    animation: impact-star-glow 3s ease-in-out infinite;
+}
+
+#page-impact .impact-seal-inner strong {
+    color: #344B37 !important;
+    font-size: 15px !important;
+    line-height: 1.25;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+#page-impact .impact-seal-inner small {
+    margin-top: 7px;
+    color: #806B43 !important;
+    font-size: 8px !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+@keyframes impact-seal-arrive {
+    from { opacity: 0; transform: scale(.82) rotate(-12deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes impact-star-glow {
+    0%, 100% { opacity: .75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.16); }
+}
+
+@media (max-width: 700px) {
+    #page-impact .impact-hero {
+        padding: 28px 22px !important;
+    }
+
+    #page-impact .impact-seal {
+        width: 132px !important;
+        height: 132px !important;
+        flex-basis: 132px !important;
+    }
+
+    #page-impact .impact-seal-inner {
+        width: 112px !important;
+        height: 112px !important;
+    }
+
+    #page-impact .impact-seal-inner strong {
+        font-size: 12px !important;
+    }
+
+    #page-impact .impact-hero::after {
+        right: 18px;
+        bottom: 12px;
+        font-size: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-impact .impact-seal,
+    #page-impact .impact-seal-star {
+        animation: none !important;
+    }
+}
+
+/* ==========================================
+   BLANKETRUN — EMERGENCY SIMULATOR VISUAL
+========================================== */
+
+#page-simulator::before {
+    content: "WINTER EMERGENCY RESPONSE  /  PLAN • PRIORITIZE • PROTECT";
+    display: flex;
+    align-items: flex-end;
+    min-height: 235px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px 32px;
+    border-radius: 22px;
+    overflow: hidden;
+    color: #FFF9E9;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background:
+        linear-gradient(90deg, rgba(20,47,35,.88), rgba(20,47,35,.28)),
+        url("assets/blankets-landscape.jpg") center 48% / cover no-repeat;
+    box-shadow: 0 14px 32px rgba(29,52,38,.15);
+}
+
+#page-simulator .simulator-notice {
+    background-image: none !important;
+    padding-right: 20px !important;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+#page-simulator .simulator-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: 22px !important;
+}
+
+#page-simulator .simulator-controls {
+    background: linear-gradient(155deg, #244735, #172F25) !important;
+    border: 1px solid #476B51 !important;
+    color: #FFF9EC !important;
+    box-shadow: 0 14px 30px rgba(28,54,38,.16) !important;
+}
+
+#page-simulator .simulator-controls .panel-kicker {
+    color: #D8B77D !important;
+}
+
+#page-simulator .simulator-controls .panel-heading h2 {
+    color: #FFF9EC !important;
+}
+
+#page-simulator .simulator-controls .sim-field > span {
+    color: #E2E9D9 !important;
+}
+
+#page-simulator .simulator-controls .sim-field input,
+#page-simulator .simulator-controls .sim-field select {
+    background: #F8F5E9 !important;
+    border: 1px solid #B9C9B4 !important;
+    color: #263E30 !important;
+    min-height: 45px;
+}
+
+#page-simulator .simulator-controls .live-badge {
+    background: rgba(220,190,128,.15) !important;
+    border-color: rgba(220,190,128,.4) !important;
+    color: #E8D2A5 !important;
+}
+
+#page-simulator .primary-action {
+    background: linear-gradient(110deg, #C18D4D, #E0B976) !important;
+    border: 0 !important;
+    color: #253C2D !important;
+    font-weight: 850 !important;
+    box-shadow: 0 4px 0 #8D6639 !important;
+}
+
+#page-simulator .primary-action:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+#page-simulator .simulator-controls .sim-help {
+    color: #C5D2C1 !important;
+}
+
+#page-simulator .simulator-overview {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(211,185,132,.19), transparent 38%),
+        #FFFEF8 !important;
+    border-color: #D8DDCE !important;
+}
+
+#page-simulator .sim-metric {
+    background: #F0F2E8 !important;
+    border: 1px solid #DCE2D4 !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#page-simulator .sim-metric:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(43,68,48,.09);
+}
+
+#page-simulator .sim-metric strong {
+    font-size: clamp(25px, 3vw, 34px) !important;
+    letter-spacing: -1px;
+}
+
+#page-simulator .sim-result-message {
+    padding: 17px 19px !important;
+    line-height: 1.65;
+}
+
+#page-simulator .sim-allocation-panel {
+    background: #FFFEF9 !important;
+    border-color: #DDE1D4 !important;
+}
+
+#page-simulator .sim-allocation-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#page-simulator .sim-allocation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(43,68,48,.08);
+}
+
+@media (max-width: 700px) {
+    #page-simulator::before {
+        min-height: 165px;
+        padding: 20px;
+        font-size: 10px;
+    }
+
+    #page-simulator .simulator-notice {
+        padding: 16px !important;
+        background-image: none !important;
+    }
+
+    #page-simulator .simulator-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #page-simulator .sim-metric,
+    #page-simulator .sim-allocation-card {
+        transition: none !important;
+    }
+}
+
+
+/* SIMULATOR — WINTER EMERGENCY HERO REDESIGN */
+#page-simulator::before {
+    display: none !important;
+    content: none !important;
+}
+
+#page-simulator .simulator-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 310px;
+    padding: 42px 48px;
+    overflow: hidden;
+    border-radius: 24px;
+    background:
+        linear-gradient(90deg, rgba(15,39,29,.94) 0%, rgba(20,48,35,.78) 48%, rgba(20,48,35,.12) 100%),
+        url("assets/blankets-landscape.jpg") center 43% / cover no-repeat;
+    box-shadow: 0 16px 36px rgba(25,48,34,.17);
+}
+
+#page-simulator .simulator-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+
+#page-simulator .simulator-hero-label {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #E5C58E;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2.2px;
+}
+
+#page-simulator .simulator-hero h1 {
+    margin: 0 0 14px !important;
+    color: #FFF9ED !important;
+    font-size: clamp(38px, 5vw, 58px) !important;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+#page-simulator .simulator-hero h1 span {
+    color: #E5BD7D !important;
+}
+
+#page-simulator .simulator-hero p {
+    max-width: 510px;
+    margin: 0 !important;
+    color: #F1F0E5 !important;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+#page-simulator .simulator-hero-caption {
+    display: inline-block;
+    margin-top: 25px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(238,218,176,.5);
+    color: #E5D2AE;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@media(max-width:700px) {
+    #page-simulator .simulator-hero {
+        min-height: 260px;
+        padding: 28px 23px;
+        background-position: 58% center;
+    }
+}
+
+
+/* ==========================================
+   WARMTH RADAR — GEOSPATIAL INTELLIGENCE HERO
+========================================== */
+
+#page-radar .radar-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 285px;
+    padding: 38px 48px;
+    overflow: hidden;
+    border-radius: 24px;
+    color: #F8F5E9;
+    background:
+        radial-gradient(ellipse at 78% 48%, rgba(38,112,91,.38), transparent 34%),
+        linear-gradient(115deg, #122E27, #1C493B 58%, #102B27);
+    box-shadow: 0 16px 36px rgba(19,48,38,.16);
+}
+
+#page-radar .radar-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(220,230,205,.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220,230,205,.25) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(90deg, transparent, black);
+}
+
+#page-radar .radar-hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 550px;
+}
+
+#page-radar .radar-hero-label {
+    color: #D9B978;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.2px;
+}
+
+#page-radar .radar-hero h1 {
+    margin: 17px 0 12px !important;
+    color: #FFF9EC !important;
+    font-size: clamp(40px, 5vw, 58px) !important;
+    letter-spacing: -2px;
+    line-height: 1.05;
+}
+
+#page-radar .radar-hero h1 span {
+    color: #DAB778 !important;
+}
+
+#page-radar .radar-hero p {
+    max-width: 440px;
+    margin: 0 !important;
+    color: #D5E1D7 !important;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#page-radar .radar-hero-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #C3D5C7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+#page-radar .radar-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E6B968;
+    box-shadow: 0 0 12px rgba(230,185,104,.8);
+}
+
+#page-radar .radar-hero-graphic {
+    position: relative;
+    flex: 0 0 230px;
+    width: 230px;
+    height: 230px;
+    margin-right: 35px;
+    border: 1px solid rgba(191,220,190,.22);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(97,166,126,.17) 0 2px, transparent 3px),
+        repeating-radial-gradient(circle, transparent 0 34px, rgba(174,211,180,.24) 35px 36px),
+        linear-gradient(90deg, transparent 49.7%, rgba(174,211,180,.2) 50%, transparent 50.3%),
+        linear-gradient(0deg, transparent 49.7%, rgba(174,211,180,.2) 50%, transparent 50.3%);
+    box-shadow: 0 0 45px rgba(92,173,126,.12), inset 0 0 35px rgba(92,173,126,.1);
+}
+
+#page-radar .radar-hero-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg 285deg, rgba(143,216,157,.03) 300deg, rgba(143,216,157,.5) 358deg, transparent 360deg);
+    animation: warmth-radar-scan 7s linear infinite;
+}
+
+#page-radar .radar-hero-sweep::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 1px;
+    transform-origin: left center;
+    background: linear-gradient(90deg, #A8E0A7, transparent);
+    box-shadow: 0 0 8px #A8E0A7;
+}
+
+#page-radar .radar-signal {
+    position: absolute;
+    z-index: 2;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #F0C477;
+    box-shadow: 0 0 0 5px rgba(240,196,119,.14), 0 0 15px #F0C477;
+    animation: warmth-signal-pulse 2.2s ease-in-out infinite;
+}
+
+#page-radar .signal-one { top: 25%; left: 62%; }
+#page-radar .signal-two { top: 60%; left: 25%; animation-delay: .6s; }
+#page-radar .signal-three { top: 72%; left: 69%; animation-delay: 1.1s; }
+
+#page-radar .radar-hero-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #E4C17F;
+    border-radius: 50%;
+    background: #315F4B;
+    box-shadow: 0 0 18px rgba(228,193,127,.7);
+}
+
+@keyframes warmth-radar-scan {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes warmth-signal-pulse {
+    0%, 100% { opacity: .75; transform: scale(.9); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+#page-radar .radar-summary {
+    gap: 16px !important;
+}
+
+#page-radar .radar-summary .metric-card {
+    border-radius: 17px !important;
+    border: 1px solid #DCE2D6 !important;
+    background: linear-gradient(145deg, #FFFEF9, #F0F3E9) !important;
+    box-shadow: 0 7px 20px rgba(36,64,45,.055);
+}
+
+#page-radar .radar-summary .metric-card strong {
+    color: #315D48 !important;
+    font-size: 34px !important;
+}
+
+@media(max-width:700px) {
+    #page-radar .radar-hero {
+        min-height: 250px;
+        padding: 28px 23px;
+    }
+
+    #page-radar .radar-hero-graphic {
+        position: absolute;
+        right: -85px;
+        bottom: -65px;
+        opacity: .35;
+        transform: scale(.85);
+    }
+
+    #page-radar .radar-hero-copy {
+        max-width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #page-radar .radar-hero-sweep,
+    #page-radar .radar-signal {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   CLIMATEWATCH — ATMOSPHERIC OBSERVATORY
+========================================== */
+
+#page-climate {
+    color: #263A49;
+}
+
+#page-climate .climate-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 310px;
+    padding: 42px 48px;
+    overflow: hidden;
+    border-radius: 23px;
+    color: #F7FAFC;
+    background:
+        linear-gradient(90deg, rgba(7,20,34,.96) 0%, rgba(9,29,48,.84) 47%, rgba(8,24,39,.24) 100%),
+        linear-gradient(0deg, rgba(6,19,31,.24), rgba(6,19,31,.24)),
+        url("./assets/climate-weather/storm.jpg") center 46% / cover no-repeat;
+    box-shadow: 0 18px 40px rgba(12,31,48,.18);
+}
+
+#page-climate .climate-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .18;
+    background-image:
+        linear-gradient(rgba(203,220,229,.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(203,220,229,.25) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(90deg, transparent, black);
+}
+
+#page-climate .climate-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+}
+
+#page-climate .climate-hero-kicker {
+    color: #A8D5E3;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.2px;
+}
+
+#page-climate .climate-hero h1 {
+    margin: 18px 0 13px !important;
+    color: #F8FBFD !important;
+    font-size: clamp(42px, 5vw, 60px) !important;
+    line-height: 1.05;
+    letter-spacing: -2.2px;
+}
+
+#page-climate .climate-hero h1 span {
+    color: #E4C17F !important;
+}
+
+#page-climate .climate-hero p {
+    max-width: 465px;
+    margin: 0 !important;
+    color: #D3E1EA !important;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#page-climate .climate-hero-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+    color: #C4D4DE;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+#page-climate .climate-live-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #79D6B1;
+    box-shadow: 0 0 12px rgba(121,214,177,.9);
+}
+
+#page-climate .climate-meta-divider {
+    color: #E4C17F;
+}
+
+#page-climate .climate-hero-orbit {
+    position: relative;
+    flex: 0 0 220px;
+    width: 220px;
+    height: 220px;
+    margin-right: 30px;
+    border: 1px solid rgba(200,225,238,.24);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(114,177,201,.18), rgba(17,49,70,.08) 65%, transparent 66%);
+    box-shadow: 0 0 50px rgba(93,171,203,.14), inset 0 0 35px rgba(93,171,203,.1);
+}
+
+#page-climate .climate-orbit-ring {
+    position: absolute;
+    border: 1px solid rgba(192,222,233,.3);
+    border-radius: 50%;
+}
+
+#page-climate .orbit-ring-one { inset: 22px; }
+#page-climate .orbit-ring-two { inset: 49px; border-style: dashed; }
+#page-climate .orbit-ring-three { inset: 76px; border-color: rgba(228,193,127,.55); }
+
+#page-climate .climate-orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(228,193,127,.55);
+    border-radius: 50%;
+    background: rgba(13,39,57,.88);
+    color: #E4C17F;
+    font-size: 25px;
+    box-shadow: 0 0 25px rgba(110,186,205,.25);
+}
+
+#page-climate .climate-orbit-point {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    right: 42px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #E4C17F;
+    box-shadow: 0 0 0 6px rgba(228,193,127,.13), 0 0 18px #E4C17F;
+}
+
+#page-climate .climate-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin: 23px 0 16px;
+    padding: 15px;
+    border: 1px solid #DFE5E9;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 6px 20px rgba(25,49,66,.045);
+}
+
+#page-climate .climate-toolbar input {
+    flex: 1 1 230px;
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 14px;
+    border: 1px solid #DCE4E9;
+    border-radius: 9px;
+    background: #F7FAFC;
+    color: #233C50;
+}
+
+#page-climate .climate-toolbar button {
+    min-height: 43px;
+    padding: 0 17px;
+    border: 1px solid #D5E0E7;
+    border-radius: 9px;
+    background: #EFF4F7;
+    color: #28485B;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .7px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#page-climate #climateSearchBtn {
+    border-color: #244D62;
+    background: #244D62;
+    color: #FFFFFF;
+}
+
+#page-climate .climate-toolbar button:hover {
+    transform: translateY(-1px);
+    filter: brightness(.96);
+}
+
+#page-climate .climate-layer-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 14px 16px;
+    border: 1px solid #DFE5E9;
+    border-radius: 14px;
+    background: #F9FBFC;
+}
+
+#page-climate .climate-layer-controls .panel-kicker {
+    margin-right: 10px;
+    color: #718392;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+#page-climate .climate-layer {
+    padding: 9px 13px;
+    border: 1px solid #DCE4E9;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #526979;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+#page-climate .climate-layer.active {
+    border-color: #315E75;
+    background: #244D62;
+    color: #FFFFFF;
+}
+
+#page-climate .climate-map-status {
+    margin: 13px 3px 16px;
+    color: #718392;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+#page-climate .climate-map-panel,
+#page-climate .climate-details-panel {
+    overflow: hidden;
+    border: 1px solid #DDE5E9;
+    border-radius: 17px;
+    box-shadow: 0 8px 24px rgba(25,49,66,.055);
+}
+
+#page-climate .climate-map-panel .panel-heading h2 {
+    color: #263F51;
+}
+
+#page-climate #climateMap {
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+@media(max-width:700px) {
+    #page-climate .climate-hero {
+        min-height: 270px;
+        padding: 30px 24px;
+    }
+
+    #page-climate .climate-hero-orbit {
+        position: absolute;
+        right: -90px;
+        bottom: -75px;
+        opacity: .32;
+        transform: scale(.85);
+    }
+
+    #page-climate .climate-hero-content {
+        max-width: 100%;
+    }
+
+    #page-climate .climate-toolbar {
+        align-items: stretch;
+    }
+
+    #page-climate .climate-toolbar button {
+        flex: 1 1 130px;
+    }
+
+    #page-climate #climateMap {
+        min-height: 320px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #page-climate .climate-toolbar button {
+        transition: none;
+    }
+}
+
+
+/* RELIEF INTELLIGENCE — DISTINCT SUPPLY ANALYSIS HERO */
+#page-intelligence .intelligence-hero {
+    gap: 32px !important;
+    padding: 30px 34px !important;
+    background:
+        linear-gradient(110deg, #F5F2E8 0%, #E9EDE2 100%) !important;
+    border: 1px solid #D9DFD1 !important;
+    border-radius: 22px !important;
+}
+
+#page-intelligence .intelligence-hero-art {
+    background-position: center 52% !important;
+}
+
+@media (max-width: 700px) {
+    #page-intelligence .intelligence-hero {
+        padding: 22px !important;
+    }
+    #page-intelligence .intelligence-hero-art {
+        width: 100% !important;
+        height: 180px !important;
+        flex-basis: auto !important;
+    }
+}
+
+/* RELIEF INTELLIGENCE — GLOBAL MONITORING DESIGN */
+#page-intelligence .intelligence-hero {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 36px !important;
+    min-height: 270px !important;
+    padding: 38px 42px !important;
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(92,132,99,.28), transparent 48%),
+        linear-gradient(115deg, #172D25 0%, #243E32 65%, #304B3B 100%) !important;
+    border: 1px solid #3E5B49 !important;
+    border-radius: 24px !important;
+    box-shadow: 0 18px 38px rgba(25,48,35,.18) !important;
+    overflow: hidden !important;
+}
+
+#page-intelligence .intelligence-hero .eyebrow {
+    color: #D9BD83 !important;
+    letter-spacing: 2px !important;
+    font-size: 10px !important;
+}
+
+#page-intelligence .intelligence-hero h1 {
+    color: #FFF9EC !important;
+    font-size: clamp(34px, 4vw, 52px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -2px !important;
+}
+
+#page-intelligence .intelligence-hero h1 span {
+    color: #D9BD83 !important;
+}
+
+#page-intelligence .intelligence-hero p {
+    color: #D4DED4 !important;
+    max-width: 520px !important;
+    line-height: 1.7 !important;
+}
+
+#page-intelligence .intelligence-hero-art {
+    width: 340px !important;
+    height: 205px !important;
+    flex: 0 0 340px !important;
+    border-radius: 18px !important;
+    background:
+        linear-gradient(90deg, rgba(23,45,37,.12), transparent 45%),
+        url("assets/earth/earth-night.jpg") center / cover no-repeat !important;
+    border: 1px solid rgba(221,205,160,.35) !important;
+    box-shadow: 0 14px 35px rgba(0,0,0,.28) !important;
+    overflow: hidden !important;
+}
+
+#page-intelligence .intelligence-hero-art > * {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    #page-intelligence .intelligence-hero {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 25px !important;
+    }
+
+    #page-intelligence .intelligence-hero-art {
+        width: 100% !important;
+        height: 190px !important;
+        flex-basis: auto !important;
+    }
+}
+
+
+/* SUPPLY FLOW — RELIEF DISTRIBUTION NETWORK */
+#page-flow .flow-hero {
+    min-height: 275px !important;
+    padding: 38px 42px !important;
+    gap: 36px !important;
+    background:
+        radial-gradient(ellipse at 15% 100%, rgba(194,166,105,.16), transparent 45%),
+        linear-gradient(115deg, #172D25 0%, #294535 68%, #3B5943 100%) !important;
+    border: 1px solid #49644E !important;
+    border-radius: 24px !important;
+    box-shadow: 0 16px 36px rgba(28,48,34,.16) !important;
+}
+
+#page-flow .flow-hero .eyebrow {
+    color: #D9BD83 !important;
+    letter-spacing: 2px !important;
+    font-size: 10px !important;
+}
+
+#page-flow .flow-hero h1 {
+    color: #FFF9EC !important;
+    font-size: clamp(36px, 4vw, 52px) !important;
+    letter-spacing: -2px !important;
+}
+
+#page-flow .flow-hero h1 span {
+    color: #D9BD83 !important;
+}
+
+#page-flow .flow-hero p {
+    color: #D7E0D5 !important;
+    max-width: 550px !important;
+    line-height: 1.75 !important;
+}
+
+#page-flow .flow-hero-art {
+    width: 340px !important;
+    height: 195px !important;
+    flex: 0 0 340px !important;
+    border-radius: 17px !important;
+    background:
+        linear-gradient(0deg, rgba(23,45,37,.20), transparent 55%),
+        url("assets/blankets-landscape.jpg") center / cover no-repeat !important;
+    border: 1px solid rgba(231,215,174,.4) !important;
+    box-shadow: 0 14px 32px rgba(0,0,0,.25) !important;
+    overflow: hidden !important;
+}
+
+#page-flow .flow-hero-art > * {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    #page-flow .flow-hero {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 25px !important;
+    }
+
+    #page-flow .flow-hero-art {
+        width: 100% !important;
+        height: 185px !important;
+        flex-basis: auto !important;
+    }
+}
+
+
+/* VOLUNTEER MISSIONS — FIELD DISPATCH */
+#page-missions .mission-hero {
+    min-height: 290px !important;
+    padding: 36px 42px !important;
+    gap: 30px !important;
+    background:
+        radial-gradient(ellipse at 10% 100%, rgba(207,166,91,.16), transparent 45%),
+        linear-gradient(115deg, #172D25 0%, #294535 70%, #3B5943 100%) !important;
+    border: 1px solid #49644E !important;
+    border-radius: 24px !important;
+    box-shadow: 0 16px 36px rgba(28,48,34,.16) !important;
+}
+
+#page-missions .mission-hero .eyebrow {
+    color: #D9BD83 !important;
+    letter-spacing: 2px !important;
+}
+
+#page-missions .mission-hero h1 {
+    color: #FFF9EC !important;
+    font-size: clamp(36px, 4vw, 52px) !important;
+    letter-spacing: -2px !important;
+}
+
+#page-missions .mission-hero h1 span {
+    color: #D9BD83 !important;
+}
+
+#page-missions .mission-hero-copy > p {
+    color: #D7E0D5 !important;
+    line-height: 1.75 !important;
+}
+
+#page-missions .mission-live-label {
+    color: #F0D59C !important;
+    background: rgba(214,174,99,.12) !important;
+    border: 1px solid rgba(214,174,99,.35) !important;
+}
+
+#page-missions .mission-live-dot {
+    background: #D9BD83 !important;
+    box-shadow: 0 0 10px rgba(217,189,131,.55) !important;
+}
+
+#page-missions .mission-hero-art {
+    width: 340px !important;
+    height: 215px !important;
+    flex: 0 0 340px !important;
+    border-radius: 18px !important;
+    background:
+        linear-gradient(0deg, rgba(23,45,37,.28), transparent 60%),
+        url("assets/blankets-landscape.jpg") center / cover no-repeat !important;
+    border: 1px solid rgba(231,215,174,.4) !important;
+    box-shadow: 0 14px 32px rgba(0,0,0,.25) !important;
+    overflow: hidden !important;
+}
+
+#page-missions .mission-hero-art > * {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    #page-missions .mission-hero {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 25px !important;
+    }
+
+    #page-missions .mission-hero-art {
+        width: 100% !important;
+        height: 185px !important;
+        flex-basis: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* HELP & SUPPORT — COMMUNITY CARE */
+#page-support .support-hero {
+    min-height: 300px !important;
+    padding: 38px 42px !important;
+    display: grid !important;
+    grid-template-columns: 1fr 0.9fr !important;
+    gap: 34px !important;
+    background:
+        radial-gradient(ellipse at 0% 100%, rgba(205,177,119,.16), transparent 48%),
+        linear-gradient(120deg, #F8F5E9 0%, #F1F0E4 100%) !important;
+    border: 1px solid #E2DFCF !important;
+    border-radius: 24px !important;
+    box-shadow: 0 14px 34px rgba(48,63,48,.07) !important;
+}
+
+#page-support .support-hero-copy {
+    max-width: 560px !important;
+}
+
+#page-support .support-hero .eyebrow {
+    color: #8B7650 !important;
+    letter-spacing: 2.2px !important;
+}
+
+#page-support .support-hero h1 {
+    color: #294735 !important;
+    font-size: clamp(38px, 4vw, 54px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -2px !important;
+}
+
+#page-support .support-hero h1 span {
+    color: #A96548 !important;
+}
+
+#page-support .support-hero p {
+    max-width: 500px !important;
+    color: #596B5E !important;
+    line-height: 1.85 !important;
+}
+
+#page-support .support-hero-art {
+    min-height: 225px !important;
+    padding: 0 !important;
+    display: block !important;
+    border: 1px solid #D8D9C9 !important;
+    border-radius: 20px !important;
+    background:
+        linear-gradient(0deg, rgba(27,47,34,.16), transparent 60%),
+        url("assets/blankets-landscape.jpg") center 42% / cover no-repeat !important;
+    box-shadow: 0 14px 28px rgba(45,60,45,.13) !important;
+    overflow: hidden !important;
+}
+
+#page-support .support-hero-art > * {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    #page-support .support-hero {
+        grid-template-columns: 1fr !important;
+        padding: 25px !important;
+        gap: 22px !important;
+    }
+
+    #page-support .support-hero-art {
+        min-height: 190px !important;
+    }
+}
+
+/* IMPACT PASSPORT — VERIFIED CONTRIBUTION CERTIFICATE */
+#page-impact .impact-hero {
+    min-height: 310px !important;
+    padding: 42px 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 35px !important;
+    background:
+        radial-gradient(circle at 82% 48%, rgba(208,174,105,.19), transparent 32%),
+        linear-gradient(115deg, #172F25 0%, #244433 58%, #304D39 100%) !important;
+    border: 1px solid #49634B !important;
+    border-radius: 24px !important;
+    box-shadow: 0 18px 38px rgba(25,48,35,.18) !important;
+}
+
+#page-impact .impact-hero::before {
+    border-color: rgba(220,190,128,.23) !important;
+    box-shadow:
+        0 0 0 18px rgba(220,190,128,.035),
+        0 0 0 38px rgba(220,190,128,.03),
+        0 0 0 60px rgba(220,190,128,.02) !important;
+}
+
+#page-impact .impact-hero::after {
+    color: rgba(231,211,163,.55) !important;
+}
+
+#page-impact .impact-hero-copy .eyebrow {
+    color: #D9BD83 !important;
+    letter-spacing: 2.3px !important;
+}
+
+#page-impact .impact-hero h1 {
+    color: #FFF9EC !important;
+    font-size: clamp(38px, 4.2vw, 56px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -2px !important;
+}
+
+#page-impact .impact-hero h1 span {
+    color: #D9BD83 !important;
+}
+
+#page-impact .impact-hero-copy > p {
+    max-width: 530px !important;
+    color: #D7E1D5 !important;
+    line-height: 1.8 !important;
+}
+
+#page-impact .impact-verified-label {
+    color: #E8D5A5 !important;
+    background: rgba(220,190,128,.10) !important;
+    border-color: rgba(220,190,128,.38) !important;
+}
+
+#page-impact .impact-verified-label span {
+    background: #D9BD83 !important;
+    box-shadow: 0 0 0 4px rgba(217,189,131,.15) !important;
+}
+
+#page-impact .impact-seal {
+    background: repeating-conic-gradient(
+        from 0deg,
+        #A98545 0deg 5deg,
+        #F0D99F 5deg 10deg
+    ) !important;
+    box-shadow:
+        0 14px 34px rgba(0,0,0,.28),
+        0 0 0 8px rgba(240,217,159,.10),
+        0 0 0 10px rgba(240,217,159,.20) !important;
+}
+
+#page-impact .impact-seal-inner {
+    background: radial-gradient(circle at 50% 35%, #FFF9E9, #E8D5A9 80%) !important;
+    border: 2px solid rgba(255,255,255,.8) !important;
+    box-shadow:
+        inset 0 0 0 4px rgba(153,120,62,.16),
+        inset 0 0 18px rgba(153,120,62,.12) !important;
+}
+
+#page-impact .impact-seal-inner strong {
+    color: #294735 !important;
+}
+
+#page-impact .impact-seal-inner small {
+    color: #806B43 !important;
+}
+
+@media (max-width: 700px) {
+    #page-impact .impact-hero {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        padding: 28px 22px !important;
+    }
+
+    #page-impact .impact-seal {
+        align-self: center !important;
+    }
+}
+
+/* HELP & SUPPORT — COMMUNITY RELIEF CENTRE */
+#page-support .support-hero {
+    position: relative !important;
+    isolation: isolate !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 390px !important;
+    padding: 54px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(201,166,105,.25) !important;
+    border-radius: 24px !important;
+    background:
+        radial-gradient(ellipse at 78% 52%, rgba(210,166,91,.17), transparent 34%),
+        linear-gradient(115deg, #142D24 0%, #1B3C2F 58%, #254A38 100%) !important;
+    box-shadow: 0 18px 38px rgba(22,39,29,.14) !important;
+}
+
+#page-support .support-hero::before {
+    content: "✳  COMMUNITY RELIEF CENTRE";
+    position: absolute;
+    right: 34px;
+    bottom: 24px;
+    color: #E8C98F;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+#page-support .support-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 330px;
+    height: 330px;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(232,201,143,.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 28px rgba(232,201,143,.035),
+        0 0 0 58px rgba(232,201,143,.025);
+    pointer-events: none;
+}
+
+#page-support .support-hero-copy {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 570px !important;
+}
+
+#page-support .support-hero .eyebrow {
+    color: #E8C98F !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3px !important;
+}
+
+#page-support .support-hero h1 {
+    margin-top: 18px !important;
+    color: #FFF9ED !important;
+    font-size: clamp(44px, 5.5vw, 68px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -2.8px !important;
+}
+
+#page-support .support-hero h1 span {
+    color: #E8C98F !important;
+}
+
+#page-support .support-hero p {
+    max-width: 465px !important;
+    margin-top: 20px !important;
+    color: rgba(255,249,237,.82) !important;
+    font-size: 15px !important;
+    line-height: 1.85 !important;
+}
+
+#page-support .support-hero-art {
+    position: absolute !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    right: 9% !important;
+    top: 50% !important;
+    width: 280px !important;
+    height: 280px !important;
+    transform: translateY(-50%) !important;
+    border: 1px solid rgba(232,201,143,.3) !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, rgba(232,201,143,.16), rgba(232,201,143,.025) 68%) !important;
+    box-shadow: 0 0 55px rgba(232,201,143,.08), inset 0 0 35px rgba(232,201,143,.06) !important;
+}
+
+#page-support .support-hero-art::before {
+    content: "▱";
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 78px;
+    margin-bottom: 15px;
+    border: 2px solid #E8C98F;
+    border-radius: 12px 12px 5px 5px;
+    color: #E8C98F;
+    font-size: 48px;
+    background: linear-gradient(145deg, rgba(232,201,143,.18), rgba(232,201,143,.04));
+}
+
+#page-support .support-hero-art span {
+    color: #F1D8A8 !important;
+    font-size: 28px !important;
+}
+
+#page-support .support-hero-art strong {
+    color: #FFF4DE !important;
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+    letter-spacing: 2px !important;
+    text-align: center !important;
+}
+
+#page-support .support-hero-art small {
+    margin-top: 10px !important;
+    color: #E8C98F !important;
+    font-size: 8px !important;
+    letter-spacing: 2px !important;
+}
+
+@media(max-width:700px) {
+    #page-support .support-hero {
+        min-height: 440px !important;
+        padding: 32px 25px 185px !important;
+    }
+    #page-support .support-hero-art {
+        width: 145px !important;
+        height: 145px !important;
+        right: 24px !important;
+        top: auto !important;
+        bottom: 18px !important;
+        transform: none !important;
+    }
+    #page-support .support-hero-art::before {
+        width: 58px;
+        height: 38px;
+        margin-bottom: 5px;
+        font-size: 25px;
+    }
+    #page-support .support-hero-art strong {
+        font-size: 10px !important;
+    }
+    #page-support .support-hero-art small {
+        font-size: 6px !important;
+    }
+    #page-support .support-hero::after {
+        width: 175px;
+        height: 175px;
+        right: 10px;
+        top: auto;
+        bottom: 3px;
+        transform: none;
+    }
+    #page-support .support-hero::before {
+        right: auto;
+        left: 25px;
+        bottom: 25px;
+        font-size: 8px;
+    }
+    #page-support .support-hero h1 {
+        font-size: 43px !important;
+    }
+}
+
+/* HELP & SUPPORT — PHOTOGRAPHIC WINTER SUPPORT HERO */
+#page-support .support-hero {
+    background:
+        linear-gradient(90deg, rgba(13,32,24,.94) 0%, rgba(18,39,29,.78) 45%, rgba(18,39,29,.12) 100%),
+        url("assets/winter-cabin.jpg") center 48% / cover no-repeat !important;
+}
+
+#page-support .support-hero::after {
+    content: none !important;
+}
+
+#page-support .support-hero-art {
+    display: none !important;
+}
+
+@media(max-width:700px) {
+    #page-support .support-hero {
+        background-position: 58% center !important;
+    }
+}
+
+/* Supply Flow — donation form layout fix */
+#page-flow .flow-donation-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+}
+
+#page-flow .flow-donation-form label {
+    display: block;
+    width: 100%;
+    margin: 16px 0 7px;
+    line-height: 1.5;
+}
+
+#page-flow .flow-donation-form input,
+#page-flow .flow-donation-form select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    box-sizing: border-box;
+}
+
+#page-flow .flow-donation-form button {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    white-space: normal;
+    line-height: 1.5;
+    font-size: 12px;
+}
+
+#page-flow .flow-donation-form .flow-form-note {
+    line-height: 1.7;
 }
